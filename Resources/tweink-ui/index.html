@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="en" data-still="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com; font-src 'self' data: https://cdn.fontshare.com https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>tweink: tweak eink</title>
+  <meta name="description" content="Open-core universal macOS USB-C touch HID driver, manual E-Ink panel controller, and 12-step macOS E-Ink optimizer.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap">
+  <style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral (3/3) · job: configure · draw: tweink-tweak-eink-macos-cee9·80564ff6·2026-12-17·r0
+ * hero: workbench · nav: segmented-top · footer: none · imagery: hardware-stage · signature: interactive Paperlike 103 E-Ink stage with live touch ink ripples and CH340/Mira hardware panel keys
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, verified desktop workbench + 375px single-column collapse with compositor-only meter scaling */
+
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-title: clamp(1.25rem, 0.75vw + 0.95rem, 1.5625rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --color-paper: oklch(97% 0.006 55);
+  --color-paper-2: oklch(94.5% 0.007 55);
+  --color-paper-3: oklch(91.5% 0.009 55);
+  --color-cotton: oklch(98.8% 0.0045 80);
+  --color-desk: oklch(94.3% 0.008 64);
+
+  --color-ink: oklch(21% 0.012 38);
+  --color-ink-2: oklch(29% 0.013 40);
+  --color-muted: oklch(45% 0.013 45);
+  --color-rule: oklch(87% 0.009 55);
+  --color-rule-2: oklch(78% 0.011 55);
+
+  --color-board: oklch(22% 0.011 40);
+  --color-board-edge: oklch(38% 0.011 42);
+  --color-board-muted: oklch(80% 0.008 55);
+  --color-board-type: oklch(96.5% 0.006 70);
+
+  --color-accent: oklch(74% 0.125 30);
+  --color-accent-ink: oklch(21% 0.012 38);
+  --color-paid: oklch(52.5% 0.155 31);
+  --color-paid-hover: oklch(47% 0.16 31);
+  --color-focus: oklch(54% 0.17 30);
+  --color-success: oklch(45% 0.12 150);
+  --color-error: oklch(50% 0.19 27);
+
+  --font-display: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+
+  --radius-card: 10px;
+  --radius-input: 6px;
+  --radius-pill: 999px;
+  --radius-stock: 8px;
+  --rule-hair: 1px;
+
+  --shade: 32% 0.03 50;
+  --lit: 100% 0.005 80;
+  --shadow-card: 0 1px 2px oklch(20% 0.01 35 / 0.05);
+  --shadow-bezel: 0 12px 26px -14px oklch(15% 0.015 35 / 0.35);
+  --shadow-thumb: 0 1px 2px oklch(20% 0.01 35 / 0.2);
+  --edge-stock: inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07), 0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
+  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.22);
+  --press-groove: inset 1px 1.5px 2px oklch(var(--shade) / 0.16), inset -1px -1px 0 oklch(var(--lit) / 0.9), 0 0 0 0.5px oklch(var(--shade) / 0.2);
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-toast: 500;
+
+  --tracking-display: -0.025em;
+  --display-weight: 600;
+  --tex-cotton: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.026'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); min-height: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  background-image: var(--tex-cotton);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-paid);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+::selection { background: color-mix(in oklab, var(--color-accent) 28%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.12;
+  color: var(--color-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+h1 { font-size: var(--text-title); max-width: 30ch; }
+h2 { font-size: var(--text-lg); max-width: 34ch; }
+h3 { font-size: var(--text-md); line-height: 1.3; max-width: 40ch; }
+
+p { margin: 0; text-wrap: pretty; }
+button, input, select { font: inherit; color: inherit; }
+svg { display: block; flex-shrink: 0; }
+[hidden] { display: none !important; }
+.mono, .num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+
+/* App Chrome Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 60px;
+  padding: var(--space-xs) var(--space-lg);
+  background-color: var(--color-cotton);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.brand-sub {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-desk);
+  border: var(--rule-hair) solid var(--color-rule);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.status-mark {
+  width: var(--space-xs);
+  height: var(--space-xs);
+  border-radius: 50%;
+  background-color: var(--color-muted);
+  flex-shrink: 0;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.status-chip[data-state="connected"] .status-mark { background-color: var(--color-success); }
+.status-chip[data-state="preview"] .status-mark { background-color: var(--color-paid); }
+
+/* Sliding Groove Navigation & Segmented Controls */
+.groove {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-stock);
+  background-color: var(--color-desk);
+  box-shadow: var(--press-groove);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.groove-thumb {
+  position: absolute;
+  top: var(--space-2xs);
+  left: var(--space-2xs);
+  height: calc(100% - var(--space-xs));
+  border-radius: var(--radius-input);
+  background-color: var(--color-cotton);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: left center;
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+}
+
+.groove-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  padding: var(--space-2xs) var(--space-md);
+  min-height: 32px;
+  border-radius: var(--radius-input);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.groove-btn:hover { color: var(--color-ink); }
+.groove-btn[aria-selected="true"],
+.groove-btn[aria-pressed="true"] {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+/* Tactile Cotton Buttons (one filled primary CTA recipe) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-stock);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background-color: transparent;
+  box-shadow: var(--shadow-card);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--color-paper);
+  border-color: var(--color-ink-2);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-paid);
+  border-color: var(--color-paid);
+  color: var(--color-cotton);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-paid-hover);
+  border-color: var(--color-paid-hover);
+  color: var(--color-cotton);
+}
+
+.btn-icon {
+  width: 36px;
+  padding: 0;
+}
+
+.btn-icon svg {
+  transition: transform var(--dur-long) var(--ease-out);
+}
+.btn-icon.is-spinning svg {
+  transform: rotate(360deg);
+}
+
+.still-toggle[aria-pressed="true"] {
+  border-color: var(--color-paid);
+  color: var(--color-paid);
+  font-weight: 600;
+}
+
+/* Main Workspace Container */
+.workspace {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: var(--space-lg);
+}
+
+.view-panel {
+  animation: view-enter var(--dur-long) var(--ease-out) both;
+}
+
+@keyframes view-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.split-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.95fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.optimizer-grid {
+  display: grid;
+  grid-template-columns: minmax(330px, 0.96fr) minmax(0, 1.44fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.two-col-even {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Cotton Stock Cards */
+.stock-card {
+  background-color: var(--color-cotton);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.stage-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.stage-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  flex-wrap: wrap;
+}
+
+.meta-sep {
+  width: var(--rule-hair);
+  height: var(--space-sm);
+  background-color: currentColor;
+  opacity: 0.35;
+}
+
+/* Paperlike 103 Interactive Hardware Bezel */
+.paperlike-frame {
+  position: relative;
+  background-color: var(--color-board);
+  border-radius: 14px;
+  padding: var(--space-md) var(--space-lg) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  box-shadow: var(--shadow-bezel);
+  transition: transform var(--dur-long) var(--ease-out);
+  transform-origin: center center;
+}
+
+.bezel-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.paperlike-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-cotton);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 5%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  border-radius: var(--space-2xs);
+  border: var(--rule-hair) solid var(--color-board-edge);
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.paperlike-screen-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.stage-eink-page {
+  position: absolute;
+  inset: var(--space-2xl) var(--space-lg) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  pointer-events: none;
+  opacity: 0.24;
+}
+
+.eink-line {
+  height: var(--space-xs);
+  border-radius: var(--space-3xs);
+  background-color: var(--color-ink);
+  width: 84%;
+}
+.eink-line.title { height: var(--space-sm); width: 52%; margin-bottom: var(--space-2xs); }
+.eink-line.short { width: 64%; }
+
+.stage-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.eink-flash-curtain {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-ink);
+  transform: translateX(-101%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.eink-flash-curtain.is-sweeping {
+  animation: eink-refresh-sweep 680ms var(--ease-out) forwards;
+}
+
+@keyframes eink-refresh-sweep {
+  0% { transform: translateX(-100%); opacity: 0.12; }
+  38% { transform: translateX(0%); opacity: 0.85; }
+  62% { transform: translateX(0%); opacity: 0.22; }
+  100% { transform: translateX(101%); opacity: 0; }
+}
+
+.telemetry-pill {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-input);
+  background-color: color-mix(in oklab, var(--color-paper) 94%, transparent);
+  border: var(--rule-hair) solid var(--color-rule);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+.telemetry-pill.top-left { top: var(--space-sm); left: var(--space-sm); }
+.telemetry-pill.bottom-right { bottom: var(--space-sm); right: var(--space-sm); color: var(--color-muted); }
+
+.gesture-banner {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 3;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-input);
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  transition: transform var(--dur-short) var(--ease-out);
+  pointer-events: none;
+}
+
+/* Ink Ripple Elements */
+.ripple-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: var(--space-3xs) solid var(--color-paid);
+  pointer-events: none;
+  z-index: 2;
+  animation: touch-ripple-burst 820ms var(--ease-out) forwards;
+}
+
+.ripple-ring-outer {
+  border-width: var(--rule-hair);
+  border-color: var(--color-ink);
+  animation-duration: 1050ms;
+}
+
+@keyframes touch-ripple-burst {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.92; }
+  65% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.35; }
+  100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+}
+
+.contact-puck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-paid);
+  border: var(--space-3xs) solid var(--color-cotton);
+  box-shadow: 0 0 0 1px var(--color-ink);
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 60ms linear, opacity var(--dur-micro) var(--ease-out);
+}
+
+.contact-puck.is-secondary {
+  background-color: var(--color-ink);
+}
+
+/* Outlined Physical Bezel Side Keys (32px minimum target height) */
+.bezel-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.hw-key {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-input);
+  border: var(--rule-hair) solid var(--color-board-edge);
+  background-color: transparent;
+  color: var(--color-board-type);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.hw-key:hover {
+  border-color: var(--color-accent);
+  transform: translateX(-1px);
+}
+
+.hw-key:active {
+  transform: scale(0.92);
+}
+
+.hw-key-clear {
+  border-color: var(--color-paid);
+}
+
+.bezel-chin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--color-board-muted);
+  font-size: var(--text-xs);
+  flex-wrap: wrap;
+}
+
+.bezel-chin .meta-row {
+  color: var(--color-board-muted);
+}
+
+/* Gesture Choreographer Strip */
+.choreo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-card);
+  background-color: var(--color-cotton);
+  border: var(--rule-hair) solid var(--color-rule);
+  flex-wrap: wrap;
+}
+
+.choreo-pills {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  min-height: 32px;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-input);
+  border: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.pill-btn:hover { background-color: var(--color-desk); transform: translateY(-1px); }
+.pill-btn[aria-pressed="true"] {
+  border-color: var(--color-paid);
+  color: var(--color-paid);
+  font-weight: 600;
+}
+
+/* Hardware Panel Controls Card */
+.ctrl-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.ctrl-section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 32px;
+  flex-wrap: wrap;
+}
+
+.switch-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.switch-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  min-width: 0;
+}
+
+.switch-row > .switch-title {
+  flex: 1 1 140px;
+}
+
+.switch-hint {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.switch::before {
+  content: "";
+  width: 42px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background-color: var(--color-paper-3);
+  transition: background-color var(--dur-short) var(--ease-in-out), border-color var(--dur-short) var(--ease-in-out);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  left: var(--space-2xs);
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cotton);
+  box-shadow: var(--shadow-thumb);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.switch[aria-checked="true"]::before {
+  background-color: var(--color-board);
+  border-color: var(--color-board);
+}
+
+.switch-master[aria-checked="true"]::before {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+
+/* Native Select & Sliders */
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.select-input {
+  width: 100%;
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-input);
+  border: var(--rule-hair) solid var(--color-muted);
+  background-color: var(--color-paper-2);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 48px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.range-input {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--color-paid);
+  cursor: pointer;
+}
+
+.meter-track {
+  position: relative;
+  height: var(--space-xs);
+  border-radius: var(--radius-input);
+  background-color: var(--color-desk);
+  border: var(--rule-hair) solid var(--color-rule);
+  overflow: hidden;
+}
+
+.meter-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-paid);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+/* Well Notice & Action Row */
+.tcc-well {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-stock);
+  background-color: var(--color-paper-2);
+}
+
+.tcc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-size: var(--text-xs);
+}
+
+.tcc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.badge-ok { color: var(--color-success); font-weight: 600; }
+.badge-warn { color: var(--color-paid); font-weight: 600; }
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.action-row .btn { flex: 1; }
+
+/* Optimizer Gauge & Split Specimen & Gamma Chart */
+.gauge-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.gauge-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.gauge-svg {
+  width: 80px;
+  height: 80px;
+  transform: rotate(-90deg);
+}
+
+.gauge-track {
+  fill: none;
+  stroke: var(--color-rule);
+  stroke-width: 6;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke: var(--color-paid);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-long) var(--ease-out);
+}
+
+.gauge-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-outlier);
+  font-weight: 600;
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+.specimen-box {
+  position: relative;
+  border-radius: var(--radius-stock);
+  border: var(--rule-hair) solid var(--color-muted);
+  background-color: var(--color-cotton);
+  min-height: 164px;
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.specimen-layer {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.specimen-dither {
+  background-color: var(--color-paper-3);
+  color: var(--color-muted);
+}
+
+.specimen-dither .specimen-sample {
+  filter: blur(0.45px) contrast(0.84);
+}
+
+.specimen-crisp {
+  background-color: var(--color-cotton);
+  color: var(--color-ink);
+  clip-path: inset(0 0 0 var(--split-pct, 48%));
+}
+
+.specimen-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--space-3xs);
+  background-color: var(--color-paid);
+  transform: translateX(var(--split-px, 160px));
+  pointer-events: none;
+  z-index: 3;
+}
+
+.specimen-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--color-cotton);
+  border: var(--rule-hair) solid var(--color-paid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-paid);
+  box-shadow: var(--shadow-card);
+}
+
+.lut-svg-frame {
+  border-radius: var(--radius-stock);
+  border: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper);
+  padding: var(--space-xs);
+}
+
+.lut-svg {
+  width: 100%;
+  height: auto;
+}
+
+.lut-curve-path {
+  fill: none;
+  stroke: var(--color-paid);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-long) var(--ease-out);
+}
+
+/* 12-Step Audit Checklist Rows */
+.checklist-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 82px 104px;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  animation: row-settle var(--dur-long) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+
+.step-row:last-child { border-bottom: 0; }
+
+@keyframes row-settle {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-num {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.step-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.step-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.step-why {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.step-detail {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+}
+
+.step-state {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: right;
+}
+.step-state[data-state="applied"] { color: var(--color-success); }
+.step-state[data-state="notApplied"] { color: var(--color-muted); }
+.step-state[data-state="guided"] { color: var(--color-paid); }
+.step-state[data-state="unavailable"] { color: var(--color-error); }
+
+/* Calibration Visual Map */
+.cal-map {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-stock);
+  background-color: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  overflow: hidden;
+}
+
+.cal-corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-paid);
+  background-color: var(--color-cotton);
+  border: var(--rule-hair) solid var(--color-paid);
+  border-radius: 50%;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.cal-corner.tl { top: var(--space-md); left: var(--space-md); }
+.cal-corner.tr { top: var(--space-md); right: var(--space-md); }
+.cal-corner.br { bottom: var(--space-md); right: var(--space-md); }
+.cal-corner.bl { bottom: var(--space-md); left: var(--space-md); }
+.cal-map:hover .cal-corner { transform: scale(1.06); }
+
+/* Signal Hardware Metadata & Log */
+.kv-list {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  row-gap: var(--space-xs);
+  column-gap: var(--space-md);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.kv-list dt { color: var(--color-muted); font-weight: 500; }
+.kv-list dd { margin: 0; font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-ink); word-break: break-word; }
+
+.log-box {
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+  border-radius: var(--radius-stock);
+  padding: var(--space-md);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  max-height: 280px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Status Toast */
+.toast {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: var(--z-toast);
+  max-width: 420px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-stock);
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+  font-size: var(--text-sm);
+  box-shadow: var(--cast-stock);
+  transform: translateY(var(--space-sm));
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+/* E-Ink Still Mode & Reduced Motion */
+html[data-still="true"] *,
+html[data-still="true"] *::before,
+html[data-still="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Responsive Breakpoints (Tablet & Phone down to 375px) */
+@media (max-width: 58rem) {
+  .topbar {
+    position: static;
+    flex-wrap: wrap;
+    padding: var(--space-sm) var(--space-md);
+  }
+  .workspace { padding: var(--space-md); }
+  .split-workbench,
+  .optimizer-grid,
+  .two-col-even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+  .step-state { text-align: left; }
+  .slider-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .gesture-banner,
+  .telemetry-pill.bottom-right {
+    display: none;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="wordmark">tweink</span>
+      <span class="brand-sub">tweak eink</span>
+      <span class="status-chip" id="conn-chip" data-state="preview">
+        <span class="status-mark" aria-hidden="true"></span>
+        <span id="conn-label">Interactive preview</span>
+      </span>
+    </div>
+
+    <nav class="groove" id="nav-tabs" role="tablist" aria-label="Workspace sections">
+      <span class="groove-thumb" id="nav-thumb" aria-hidden="true"></span>
+      <button type="button" class="groove-btn" role="tab" data-tab="touch" aria-selected="true" id="tab-touch">Touch</button>
+      <button type="button" class="groove-btn" role="tab" data-tab="optimizer" aria-selected="false" id="tab-optimizer">Optimizer</button>
+      <button type="button" class="groove-btn" role="tab" data-tab="calibration" aria-selected="false" id="tab-calibration">Calibration</button>
+      <button type="button" class="groove-btn" role="tab" data-tab="signal" aria-selected="false" id="tab-signal">Signal</button>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="btn still-toggle" id="btn-still" aria-pressed="false" title="Freeze all UI animations when this window sits on an E-Ink display">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>E-Ink still mode</span>
+      </button>
+      <button type="button" class="btn btn-icon" id="btn-refresh" aria-label="Refresh hardware and optimizer status">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+          <path d="M3 21v-5h5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- TAB 1: TOUCH, PANEL HARDWARE & ADAPTIVE PROMOTION -->
+    <section class="view-panel" id="panel-touch" role="tabpanel" aria-labelledby="tab-touch">
+      <div class="split-workbench">
+        <div class="stage-stack">
+          <div class="stage-header">
+            <h1 id="stage-title">E-Ink touch stage</h1>
+            <div class="meta-row" id="stage-display-meta">
+              <span id="meta-res">1344&nbsp;×&nbsp;1008</span>
+              <span class="meta-sep" aria-hidden="true"></span>
+              <span>60&nbsp;Hz</span>
+              <span class="meta-sep" aria-hidden="true"></span>
+              <span id="meta-rot">0°</span>
+            </div>
+          </div>
+
+          <div class="paperlike-frame" id="hardware-frame">
+            <div class="bezel-body">
+              <div class="paperlike-screen" id="touch-stage" role="application" aria-label="Interactive E-Ink and touchscreen test surface. Click or drag with a mouse to inspect ink ripples and coordinates; hold Shift for two-finger zoom preview.">
+                <div class="paperlike-screen-inner" id="touch-stage-inner">
+                  <div class="stage-eink-page" aria-hidden="true">
+                    <div class="eink-line title"></div>
+                    <div class="eink-line"></div>
+                    <div class="eink-line short"></div>
+                    <div class="eink-line"></div>
+                  </div>
+                  <svg class="stage-svg" id="stage-svg" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+                    <path id="gesture-trail" d="" fill="none" stroke="var(--color-paid)" stroke-width="2" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280"/>
+                    <path id="gesture-trail-2" d="" fill="none" stroke="var(--color-ink)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280"/>
+                    <g id="axis-indicators" opacity="0.55">
+                      <line x1="20" y1="280" x2="72" y2="280" stroke="var(--color-ink)" stroke-width="1.5"/>
+                      <line x1="20" y1="280" x2="20" y2="228" stroke="var(--color-ink)" stroke-width="1.5"/>
+                    </g>
+                  </svg>
+                  <div class="eink-flash-curtain" id="eink-curtain" hidden aria-hidden="true"></div>
+                  <div class="telemetry-pill top-left num" id="stage-telemetry">Waiting for finger contact</div>
+                  <div class="gesture-banner" id="gesture-banner" role="status" aria-live="polite">60 Hz ready</div>
+                  <div class="telemetry-pill bottom-right" id="stage-hint">Drag to test ripples (Shift for two fingers)</div>
+                </div>
+              </div>
+
+              <div class="bezel-buttons" aria-label="Panel hardware bezel keys">
+                <button type="button" class="hw-key" id="hw-btn-mode" title="Cycle hardware refresh mode (Option Cmd M)" aria-label="Cycle hardware refresh mode">M</button>
+                <button type="button" class="hw-key" id="hw-btn-plus" title="Increase hardware contrast (Option Cmd Plus)" aria-label="Increase hardware contrast">+</button>
+                <button type="button" class="hw-key" id="hw-btn-minus" title="Decrease hardware contrast (Option Cmd Minus)" aria-label="Decrease hardware contrast">-</button>
+                <button type="button" class="hw-key hw-key-clear" id="hw-btn-clear" title="Clear E-Ink ghosting on target display (Option Cmd C)" aria-label="Clear E-Ink ghosting">C</button>
+              </div>
+            </div>
+
+            <div class="bezel-chin">
+              <span id="bezel-brand">E-Ink / External Display</span>
+              <div class="meta-row" id="bezel-hid-info">
+                <span id="bezel-touch-spec">HID multi-touch</span>
+                <span class="meta-sep" aria-hidden="true"></span>
+                <span id="ch340-chin">Serial 115200</span>
+                <span class="meta-sep" aria-hidden="true"></span>
+                <span>0..4096</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="choreo-bar">
+            <span class="switch-hint">Animate gesture:</span>
+            <div class="choreo-pills" role="group" aria-label="Animated gesture demonstrations">
+              <button type="button" class="pill-btn" data-gesture="tap" aria-pressed="false">Tap</button>
+              <button type="button" class="pill-btn" data-gesture="rightClick" aria-pressed="false">Right-click</button>
+              <button type="button" class="pill-btn" data-gesture="scroll2" aria-pressed="false">2-finger scroll</button>
+              <button type="button" class="pill-btn" data-gesture="pinch" aria-pressed="false">Pinch zoom</button>
+              <button type="button" class="pill-btn" data-gesture="swipe3" aria-pressed="false">3-finger swipe</button>
+              <button type="button" class="pill-btn" id="btn-rotate-preview">Rotate preview</button>
+            </div>
+          </div>
+
+          <!-- HARDWARE PANEL CONTROLLER -->
+          <div class="stock-card">
+            <div class="stage-header">
+              <h2>Hardware panel controls</h2>
+              <div class="meta-row">
+                <span id="panel-conn-badge">Serial ready</span>
+                <span class="meta-sep" aria-hidden="true"></span>
+                <span id="panel-contrast-readout" class="num">Contrast 2/9</span>
+              </div>
+            </div>
+
+            <div class="action-row" style="justify-content:space-between;">
+              <div class="groove" id="panel-mode-groove" role="group" aria-label="Hardware E-Ink refresh mode">
+                <span class="groove-thumb" id="panel-mode-thumb" aria-hidden="true"></span>
+                <button type="button" class="groove-btn" data-panel-mode="5" aria-pressed="false">Auto</button>
+                <button type="button" class="groove-btn" data-panel-mode="2" aria-pressed="true">Text</button>
+                <button type="button" class="groove-btn" data-panel-mode="3" aria-pressed="false">Image</button>
+                <button type="button" class="groove-btn" data-panel-mode="7" aria-pressed="false">Active</button>
+              </div>
+              <div class="choreo-pills">
+                <button type="button" class="pill-btn" id="btn-contrast-down">Contrast -</button>
+                <button type="button" class="pill-btn" id="btn-contrast-up">Contrast +</button>
+                <button type="button" class="pill-btn" id="btn-hw-clear-inline">Hardware clear</button>
+              </div>
+            </div>
+
+            <div class="switch-row">
+              <span class="switch-title">Frontlight preset</span>
+              <div class="choreo-pills" role="group" aria-label="Panel frontlight presets">
+                <button type="button" class="pill-btn" data-frontlight="off" aria-pressed="true">Off</button>
+                <button type="button" class="pill-btn" data-frontlight="cold" aria-pressed="false">Cold</button>
+                <button type="button" class="pill-btn" data-frontlight="warm" aria-pressed="false">Warm</button>
+                <button type="button" class="pill-btn" data-frontlight="mixed" aria-pressed="false">Mixed</button>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <label for="sl-brightness" class="switch-title">Brightness</label>
+              <input class="range-input" id="sl-brightness" type="range" min="0" max="100" value="0">
+              <span class="mono num switch-hint" id="val-brightness">0%</span>
+            </div>
+            <div class="slider-row">
+              <label for="sl-temperature" class="switch-title">Warmth</label>
+              <input class="range-input" id="sl-temperature" type="range" min="0" max="100" value="70">
+              <span class="mono num switch-hint" id="val-temperature">70%</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="stock-card" aria-label="Touch driver configuration">
+          <div class="ctrl-section">
+            <div class="switch-row">
+              <div class="switch-label">
+                <h2 class="switch-title">Touch driver</h2>
+                <span class="switch-hint">Seizes HID digitizer and injects macOS gestures</span>
+              </div>
+              <button type="button" class="switch switch-master" role="switch" id="sw-enabled" aria-checked="true" aria-label="Enable touch driver"></button>
+            </div>
+          </div>
+
+          <div class="ctrl-section">
+            <div class="field-label">
+              <span>Interaction mode</span>
+              <div class="groove" id="mode-groove" role="group" aria-label="Interaction mode">
+                <span class="groove-thumb" id="mode-thumb" aria-hidden="true"></span>
+                <button type="button" class="groove-btn" data-mode="tabletScroll" aria-pressed="true">Tablet scroll</button>
+                <button type="button" class="groove-btn" data-mode="desktopDrag" aria-pressed="false">Desktop pointer</button>
+              </div>
+              <span class="switch-hint" id="mode-desc">One-finger drag scrolls pages smoothly; tap clicks in place.</span>
+            </div>
+
+            <label class="field-label" for="sel-display">
+              <span>Target display</span>
+              <select class="select-input" id="sel-display">
+                <option value="">Auto (Prefer E-Ink / External)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="ctrl-section">
+            <h3>Axes and gestures</h3>
+            <div class="switch-row">
+              <span class="switch-title">Natural scroll direction</span>
+              <button type="button" class="switch" role="switch" id="sw-naturalScroll" data-toggle="toggleNaturalScroll" aria-checked="true" aria-label="Natural scroll direction"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-title">Pinch to zoom</span>
+              <button type="button" class="switch" role="switch" id="sw-pinchZoomEnabled" data-toggle="togglePinchZoom" aria-checked="true" aria-label="Pinch to zoom"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-title">3-finger Space swipes</span>
+              <button type="button" class="switch" role="switch" id="sw-threeFingerSwipesEnabled" data-toggle="toggleThreeFingerSwipes" aria-checked="true" aria-label="3-finger Space swipes"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-title">Flip X / Flip Y axes</span>
+              <div class="choreo-pills">
+                <button type="button" class="pill-btn" id="btn-flipX" data-toggle="toggleFlipX" aria-pressed="false">Flip X</button>
+                <button type="button" class="pill-btn" id="btn-flipY" data-toggle="toggleFlipY" aria-pressed="false">Flip Y</button>
+                <button type="button" class="pill-btn" id="btn-swapXY" data-toggle="toggleSwapXY" aria-pressed="false">Swap</button>
+              </div>
+            </div>
+            <div class="switch-row">
+              <span class="switch-title">On-screen touch dot overlay</span>
+              <button type="button" class="switch" role="switch" id="sw-debugOverlayEnabled" data-toggle="toggleDebugOverlay" aria-checked="false" aria-label="On-screen touch dot overlay"></button>
+            </div>
+          </div>
+
+          <div class="ctrl-section">
+            <div class="tcc-well">
+              <div class="tcc-item">
+                <span>Input Monitoring</span>
+                <span class="tcc-status">
+                  <span id="tcc-im-badge" class="badge-warn">Checking</span>
+                  <button type="button" class="pill-btn" id="btn-open-im" data-settings="inputMonitoring">Settings</button>
+                </span>
+              </div>
+              <div class="tcc-item">
+                <span>Accessibility</span>
+                <span class="tcc-status">
+                  <span id="tcc-ax-badge" class="badge-warn">Checking</span>
+                  <button type="button" class="pill-btn" id="btn-open-ax" data-settings="accessibility">Settings</button>
+                </span>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="btn-pair">Pair by tap</button>
+              <button type="button" class="btn" id="btn-calibrate">4-corner calibration</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: 12-STEP E-INK OPTIMIZER -->
+    <section class="view-panel" id="panel-optimizer" role="tabpanel" aria-labelledby="tab-optimizer" hidden>
+      <div class="optimizer-grid">
+        <div class="stage-stack">
+          <div class="stock-card">
+            <div class="gauge-row">
+              <div class="gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 80 80" aria-hidden="true">
+                  <circle class="gauge-track" cx="40" cy="40" r="33"/>
+                  <circle class="gauge-fill" id="opt-gauge-circle" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"/>
+                </svg>
+                <div class="gauge-text num" id="opt-score-text">0/12</div>
+              </div>
+              <div class="switch-label">
+                <h2>Display clarity score</h2>
+                <p class="switch-hint" id="opt-backup-note">Steps 1 to 8 save a reversible macOS defaults backup first.</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btn-apply-preset">Apply 8 E-Ink tweaks</button>
+            <div class="action-row">
+              <button type="button" class="btn" id="btn-revert-preset" disabled>Restore backup</button>
+              <button type="button" class="btn" id="btn-white-wall">White target wallpaper</button>
+            </div>
+          </div>
+
+          <div class="stock-card">
+            <div class="stage-header">
+              <h2>Dither vs. crisp E-Ink</h2>
+              <span class="mono switch-hint" id="dither-status-chip">Step 1: checking</span>
+            </div>
+
+            <div class="specimen-box" id="specimen-compare" role="slider" tabindex="0" aria-label="Compare macOS temporal dithering against crisp static E-Ink rendering" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50">
+              <div class="specimen-layer specimen-dither">
+                <span class="mono" style="font-size:var(--text-xs);">Default macOS GPU dither</span>
+                <p class="specimen-sample" style="font-size:var(--text-sm);">Sub-pixel anti-aliasing and 60&nbsp;Hz temporal dithering leave fuzzy shimmer trails across static pages.</p>
+              </div>
+              <div class="specimen-layer specimen-crisp" id="specimen-crisp-layer">
+                <span class="mono badge-ok" style="font-size:var(--text-xs);">Tweink static crisp ink</span>
+                <p style="font-size:var(--text-sm);font-weight:500;">Disabling per-display dithering and font smoothing locks crisp ink capsules without panel flicker.</p>
+              </div>
+              <div class="specimen-divider" id="specimen-divider">
+                <div class="specimen-handle" aria-hidden="true">↔</div>
+              </div>
+            </div>
+
+            <div class="switch-row">
+              <span class="switch-title">Disable GPU dithering (target display)</span>
+              <button type="button" class="switch" role="switch" id="sw-dither" aria-checked="true" aria-label="Disable GPU dithering on target display"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stock-card">
+          <div class="stage-header">
+            <h2>12-step E-Ink audit checklist</h2>
+            <div class="groove" id="opt-filter-groove" role="group" aria-label="Filter optimization steps">
+              <span class="groove-thumb" id="opt-filter-thumb" aria-hidden="true"></span>
+              <button type="button" class="groove-btn" data-filter="all" aria-pressed="true">All 12</button>
+              <button type="button" class="groove-btn" data-filter="automated" aria-pressed="false">Auto (1 to 8)</button>
+              <button type="button" class="groove-btn" data-filter="guided" aria-pressed="false">Guided (9 to 12)</button>
+            </div>
+          </div>
+          <div class="checklist-rows" id="optimizer-checklist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 4-CORNER CALIBRATION -->
+    <section class="view-panel" id="panel-calibration" role="tabpanel" aria-labelledby="tab-calibration" hidden>
+      <div class="two-col-even">
+        <div class="stock-card">
+          <div class="stage-header">
+            <h2>Affine touch alignment map</h2>
+            <span class="mono switch-hint" id="cal-identity-chip">Identity 1.00</span>
+          </div>
+          <div class="cal-map">
+            <div class="cal-corner tl">TL</div>
+            <div class="cal-corner tr">TR</div>
+            <div class="cal-corner br">BR</div>
+            <div class="cal-corner bl">BL</div>
+          </div>
+          <p class="switch-hint">Tap four corner crosshairs directly on your target display to compute per-axis scale and offset compensation.</p>
+        </div>
+
+        <div class="stock-card">
+          <h2>Calibration matrix and actions</h2>
+          <dl class="kv-list" id="cal-kv">
+            <dt>Scale X</dt><dd id="cal-sx" class="num">1.000</dd>
+            <dt>Scale Y</dt><dd id="cal-sy" class="num">1.000</dd>
+            <dt>Offset X</dt><dd id="cal-ox" class="num">0.000</dd>
+            <dt>Offset Y</dt><dd id="cal-oy" class="num">0.000</dd>
+            <dt>Bound display</dt><dd id="cal-disp">Auto (E-Ink / External)</dd>
+          </dl>
+          <div class="action-row" style="margin-top:auto;">
+            <button type="button" class="btn btn-primary" id="btn-cal-start">Start 4-corner calibration</button>
+            <button type="button" class="btn" id="btn-cal-reset" disabled>Reset to identity</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SIGNAL INSPECTOR, ECOSYSTEM & LOGS -->
+    <section class="view-panel" id="panel-signal" role="tabpanel" aria-labelledby="tab-signal" hidden>
+      <div class="two-col-even">
+        <div class="stock-card">
+          <h2>Hardware, protocols, and panels</h2>
+          <dl class="kv-list" id="signal-devices">
+            <dt>HID digitizer</dt><dd>Scanning IOHIDManager…</dd>
+          </dl>
+
+          <div class="ctrl-section" style="padding-top:var(--space-sm);border-top:var(--rule-hair) solid var(--color-rule);">
+            <div class="switch-row">
+              <div class="switch-label">
+                <span class="switch-title">Start tweink in background at login</span>
+                <span class="switch-hint">Runs menu-bar touch agent automatically via SMAppService</span>
+              </div>
+              <button type="button" class="switch" role="switch" id="sw-loginItem" aria-checked="false" aria-label="Start at login"></button>
+            </div>
+          </div>
+
+          <div class="ctrl-section">
+            <h3>About tweink</h3>
+            <dl class="kv-list">
+              <dt>Release</dt><dd>1.2.0 (Universal arm64 and x86_64)</dd>
+              <dt>License</dt><dd>MIT open source, unofficial community driver</dd>
+              <dt>Supported</dt><dd>DASUNG, Onyx Boox Mira, Bigme, Modos, Waveshare, USB-C HID touchscreens</dd>
+              <dt>Custom panel specs</dt><dd>~/.config/dasung-touch/panels/*.json</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="stock-card">
+          <div class="stage-header">
+            <h2>Diagnostics and driver log</h2>
+            <div class="action-row" style="flex:0 0 auto;">
+              <button type="button" class="btn btn-primary" id="btn-export-bundle">Export support bundle</button>
+              <button type="button" class="btn" id="btn-open-log">Open full log</button>
+            </div>
+          </div>
+          <p class="switch-hint">Support bundles scrub macOS usernames, display serial numbers, private IPs, and email addresses locally before writing.</p>
+          <pre class="log-box" id="driver-log-box">Waiting for live driver telemetry…</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+(() => {
+  "use strict";
+
+  const isNative = Boolean(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tweink);
+
+  const previewSteps = [
+    { id: "gpu-dither", number: 1, title: "Disable GPU Temporal Dithering on Target Display", category: "Flicker", kind: "automated", state: "applied", whyItMatters: "Removes 60 Hz sub-pixel shimmer on E-Ink capsules.", currentDetail: "enableDither = false on target framebuffer" },
+    { id: "font-smoothing", number: 2, title: "Disable Font Smoothing", category: "Sharpness", kind: "automated", state: "applied", whyItMatters: "Avoids gray halo blur around glyphs on monochrome ink.", currentDetail: "AppleFontSmoothing = 0" },
+    { id: "window-animations", number: 3, title: "Disable Window Open & Resize Animations", category: "Ghosting", kind: "automated", state: "notApplied", whyItMatters: "Prevents multi-frame window zoom ghosting trails.", currentDetail: "System default (animations enabled)" },
+    { id: "scroll-animation", number: 4, title: "Disable Smooth Scroll Animation", category: "Ghosting", kind: "automated", state: "notApplied", whyItMatters: "Direct scroll jumps keep E-Ink text legible.", currentDetail: "NSScrollAnimationEnabled = true" },
+    { id: "dock-animations", number: 5, title: "Snap Dock & Mission Control Animations", category: "Ghosting", kind: "automated", state: "notApplied", whyItMatters: "Cuts full-screen expose transition smear.", currentDetail: "Default Dock timing" },
+    { id: "show-scrollbars", number: 6, title: "Always Show Scrollbars", category: "Contrast", kind: "automated", state: "applied", whyItMatters: "Gives clear persistent touch scrollbar targets.", currentDetail: "AppleShowScrollBars = Always" },
+    { id: "white-wallpaper", number: 7, title: "Set Pure White (#FFFFFF) Wallpaper on Target Display Only", category: "Contrast", kind: "automated", state: "notApplied", whyItMatters: "Solid white canvas cuts background ghosting.", currentDetail: "Wallpaper not yet set to pure white" },
+    { id: "light-appearance", number: 8, title: "Use Light Appearance", category: "Contrast", kind: "automated", state: "applied", whyItMatters: "Black text on white paper maximizes reflective contrast.", currentDetail: "Light mode active" },
+    { id: "accessibility-contrast", number: 9, title: "Enable Increase Contrast, Reduce Transparency & Motion", category: "Contrast", kind: "guided", state: "guided", whyItMatters: "Replaces translucent blurs with crisp 1px rules.", currentDetail: "System Settings -> Accessibility -> Display" },
+    { id: "contrast-cursor", number: 10, title: "Boost Display Contrast Slider & Enlarge Cursor", category: "Contrast", kind: "guided", state: "guided", whyItMatters: "Washes out faint gray panels into crisp white.", currentDetail: "System Settings -> Accessibility -> Pointer" },
+    { id: "disable-true-tone", number: 11, title: "Disable True Tone, Night Shift & Auto-Brightness", category: "Flicker", kind: "guided", state: "guided", whyItMatters: "Prevents warm color shifts on E-Ink.", currentDetail: "System Settings -> Displays" },
+    { id: "panel-tuning", number: 12, title: "Target Display Scaling & Hardware Mode / Contrast / C Clear", category: "Hardware", kind: "guided", state: "guided", whyItMatters: "Pair HiDPI scaling with physical Auto/Text/Gray mode.", currentDetail: "1344 x 1008 HiDPI and physical C clear button" }
+  ];
+
+  let state = {
+    isLive: isNative,
+    enabled: true,
+    targetDisplayKey: "",
+    targetDisplayName: "Paperlike103",
+    disableDitherOnPaperlike: true,
+    pinchZoomEnabled: true,
+    threeFingerSwipesEnabled: true,
+    scrollMomentumEnabled: true,
+    debugOverlayEnabled: false,
+    loginItemEnabled: false,
+    inputMonitoringGranted: false,
+    accessibilityGranted: false,
+    profile: {
+      key: "1a86:e5e3",
+      name: "USB2IIC_CTP_CONTROL",
+      interactionMode: "tabletScroll",
+      displayKey: "",
+      flipX: false,
+      flipY: false,
+      swapXY: false,
+      naturalScroll: true,
+      calibration: { scaleX: 1, scaleY: 1, offsetX: 0, offsetY: 0, isIdentity: true }
+    },
+    devices: [
+      { key: "1a86:e5e3", productName: "USB2IIC_CTP_CONTROL", vidPid: "1a86:e5e3", isSeized: true, handshakeSummary: "Feature 0x02 (max=10) + Feature 0x03 (256B)" }
+    ],
+    displays: [
+      { key: "1263:01bf:0000000000", name: "Paperlike103", boundsWidth: 1344, boundsHeight: 1008, pixelWidth: 2688, pixelHeight: 2016, rotationDegrees: 0, isPaperlike: true, isEink: true, isBuiltin: false, isTarget: true }
+    ],
+    optimizer: {
+      appliedCount: 4,
+      totalCount: 12,
+      hasBackup: false,
+      steps: previewSteps
+    },
+    panel: {
+      connected: true,
+      hardwareConnected: true,
+      transport: "dasungCH340",
+      driverLabel: "DASUNG CH340",
+      portPath: "/dev/cu.usbserial-0000",
+      mcuVersion: "31.11.10",
+      modelVersion: 3,
+      displayMode: 2,
+      contrast: 2,
+      contrastMin: 1,
+      contrastMax: 9,
+      frontLight: "off",
+      brightness: 0,
+      temperature: 70,
+      hasFrontLight: true,
+      miraConnected: false,
+      modes: [
+        { id: 5, name: "Auto" },
+        { id: 2, name: "Text" },
+        { id: 3, name: "Image" },
+        { id: 7, name: "Active" }
+      ]
+    },
+    panelProfiles: [
+      "DASUNG Paperlike 103 (PL103FT) (dasungCH340)",
+      "DASUNG Paperlike 13K / 253 (dasungCH340)",
+      "Onyx Boox Mira / Mira Pro (booxMiraHID)",
+      "Bigme B13 / B251 E-Ink Monitor (genericDisplay)",
+      "Modos Paper Monitor (genericDisplay)",
+      "Waveshare / HDMI-Only E-Ink (genericDisplay)"
+    ],
+    logs: [
+      "Preview mode active in browser.",
+      "Build & open Tweink.app on Mac for live USB HID touch frames, E-Ink panel control, and the 12-step macOS optimizer."
+    ]
+  };
+
+  let optFilter = "all";
+  let previewRotation = 0;
+  let toastTimer = null;
+  let demoTimer = null;
+  let demoEndTimer = null;
+  let sweepTimer = null;
+  const activePucks = new Map();
+
+  function throttle(fn, waitMs) {
+    let last = 0;
+    let timer = null;
+    let pendingArgs = null;
+    return function throttled(...args) {
+      const now = performance.now();
+      const remaining = waitMs - (now - last);
+      if (remaining <= 0) {
+        clearTimeout(timer);
+        timer = null;
+        pendingArgs = null;
+        last = now;
+        fn(...args);
+      } else {
+        pendingArgs = args;
+        if (!timer) {
+          timer = setTimeout(() => {
+            timer = null;
+            last = performance.now();
+            if (pendingArgs) {
+              const a = pendingArgs;
+              pendingArgs = null;
+              fn(...a);
+            }
+          }, remaining);
+        }
+      }
+    };
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  function showToast(message) {
+    const el = $("toast");
+    el.textContent = message;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+  }
+
+  function postAction(action, payload = {}) {
+    if (isNative) {
+      window.webkit.messageHandlers.tweink.postMessage({ action, payload });
+      return true;
+    }
+    return false;
+  }
+
+  function syncGroove(grooveId, thumbId, activeSelector) {
+    const groove = $(grooveId);
+    const thumb = $(thumbId);
+    if (!groove || !thumb) return;
+    const active = groove.querySelector(activeSelector);
+    if (!active) {
+      thumb.style.opacity = "0";
+      return;
+    }
+    const gRect = groove.getBoundingClientRect();
+    const aRect = active.getBoundingClientRect();
+    if (aRect.width === 0) return;
+    const x = Math.round(aRect.left - gRect.left - 4 + groove.scrollLeft);
+    const scaleX = aRect.width / 100;
+    thumb.style.width = "100px";
+    thumb.style.opacity = "1";
+    thumb.style.transform = `translateX(${x}px) scaleX(${scaleX.toFixed(4)})`;
+  }
+
+  function syncAllGrooves() {
+    syncGroove("nav-tabs", "nav-thumb", '[aria-selected="true"]');
+    syncGroove("mode-groove", "mode-thumb", '[aria-pressed="true"]');
+    syncGroove("panel-mode-groove", "panel-mode-thumb", '[aria-pressed="true"]');
+    syncGroove("opt-filter-groove", "opt-filter-thumb", '[aria-pressed="true"]');
+  }
+
+  function selectTab(tab) {
+    document.querySelectorAll("#nav-tabs .groove-btn").forEach((b) => {
+      b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+    });
+    ["touch", "optimizer", "calibration", "signal"].forEach((id) => {
+      $(`panel-${id}`).hidden = id !== tab;
+    });
+    requestAnimationFrame(syncAllGrooves);
+  }
+
+  function spawnRipple(nx, ny, secondary = false) {
+    const stage = $("touch-stage-inner");
+    if (!stage || document.documentElement.dataset.still === "true") return;
+    const rect = stage.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const x = nx * rect.width;
+    const y = ny * rect.height;
+
+    const r1 = document.createElement("div");
+    r1.className = "ripple-ring";
+    r1.style.left = `${x}px`;
+    r1.style.top = `${y}px`;
+    if (secondary) r1.style.borderColor = "var(--color-ink)";
+
+    const r2 = document.createElement("div");
+    r2.className = "ripple-ring ripple-ring-outer";
+    r2.style.left = `${x}px`;
+    r2.style.top = `${y}px`;
+
+    stage.append(r1, r2);
+    setTimeout(() => { r1.remove(); r2.remove(); }, 1080);
+  }
+
+  function renderTouchContacts(contacts, labelOverride) {
+    const stage = $("touch-stage-inner");
+    const rect = stage.getBoundingClientRect();
+    const keepIds = new Set();
+
+    contacts.forEach((c, idx) => {
+      if (!c.tip) return;
+      const cid = String(c.id ?? idx);
+      keepIds.add(cid);
+      let puck = activePucks.get(cid);
+      if (!puck) {
+        puck = document.createElement("div");
+        puck.className = idx > 0 ? "contact-puck is-secondary" : "contact-puck";
+        stage.appendChild(puck);
+        activePucks.set(cid, puck);
+        spawnRipple(c.x, c.y, idx > 0);
+      }
+      const px = Math.round(c.x * rect.width);
+      const py = Math.round(c.y * rect.height);
+      puck.style.transform = `translate(calc(${px}px - 50%), calc(${py}px - 50%))`;
+    });
+
+    for (const [cid, puck] of activePucks.entries()) {
+      if (!keepIds.has(cid)) {
+        puck.remove();
+        activePucks.delete(cid);
+      }
+    }
+
+    if (labelOverride) {
+      $("stage-telemetry").textContent = labelOverride;
+    } else if (contacts.some((c) => c.tip)) {
+      const first = contacts.find((c) => c.tip);
+      const rx = Math.round(first.x * 4096);
+      const ry = Math.round(first.y * 4096);
+      $("stage-telemetry").textContent = `Slots ${contacts.filter((c) => c.tip).length}, X ${rx}, Y ${ry}`;
+    } else {
+      $("stage-telemetry").textContent = "Waiting for finger contact";
+    }
+  }
+
+  function triggerRefreshSweep(msg = "E-Ink clear sweep") {
+    const curtain = $("eink-curtain");
+    curtain.hidden = false;
+    curtain.classList.remove("is-sweeping");
+    void curtain.offsetWidth;
+    curtain.classList.add("is-sweeping");
+    clearTimeout(sweepTimer);
+    sweepTimer = setTimeout(() => { curtain.hidden = true; }, 700);
+    showGestureBanner(msg);
+  }
+
+  function showGestureBanner(text) {
+    const el = $("gesture-banner");
+    el.textContent = text;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.textContent = "60 Hz ready"; }, 2200);
+  }
+
+  function playGestureDemo(kind) {
+    clearInterval(demoTimer);
+    clearTimeout(demoEndTimer);
+    document.querySelectorAll("[data-gesture]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.gesture === kind));
+    });
+    const trail1 = $("gesture-trail");
+    const trail2 = $("gesture-trail-2");
+    trail1.style.strokeDashoffset = "280";
+    trail2.style.strokeDashoffset = "280";
+
+    const start = performance.now();
+    const duration = 1100;
+
+    if (kind === "tap") {
+      trail1.setAttribute("d", "");
+      trail2.setAttribute("d", "");
+      renderTouchContacts([{ id: 0, x: 0.48, y: 0.48, tip: true }], "1-finger tap: Left click");
+      showGestureBanner("Primary click injected");
+      demoEndTimer = setTimeout(() => renderTouchContacts([]), 450);
+      return;
+    }
+
+    if (kind === "rightClick") {
+      trail1.setAttribute("d", "");
+      trail2.setAttribute("d", "");
+      renderTouchContacts([
+        { id: 0, x: 0.44, y: 0.48, tip: true },
+        { id: 1, x: 0.56, y: 0.48, tip: true }
+      ], "2-finger tap: Secondary click");
+      showGestureBanner("Right-click context menu");
+      demoEndTimer = setTimeout(() => renderTouchContacts([]), 520);
+      return;
+    }
+
+    const animatePath = (stepFn, path1, path2, banner) => {
+      trail1.setAttribute("d", path1);
+      trail2.setAttribute("d", path2);
+      showGestureBanner(banner);
+      demoTimer = setInterval(() => {
+        const t = Math.min(1, (performance.now() - start) / duration);
+        trail1.style.strokeDashoffset = String(Math.round(280 * (1 - t)));
+        trail2.style.strokeDashoffset = String(Math.round(280 * (1 - t)));
+        stepFn(t);
+        if (t >= 1) {
+          clearInterval(demoTimer);
+          demoEndTimer = setTimeout(() => renderTouchContacts([]), 240);
+        }
+      }, 24);
+    };
+
+    if (kind === "scroll2") {
+      animatePath(
+        (t) => renderTouchContacts([
+          { id: 0, x: 0.43, y: 0.72 - t * 0.44, tip: true },
+          { id: 1, x: 0.53, y: 0.72 - t * 0.44, tip: true }
+        ], "2-finger drag: Scroll"),
+        "M 172 216 L 172 84", "M 212 216 L 212 84", "Smooth E-Ink scroll"
+      );
+    } else if (kind === "pinch") {
+      animatePath(
+        (t) => renderTouchContacts([
+          { id: 0, x: 0.45 - t * 0.16, y: 0.55 + t * 0.12, tip: true },
+          { id: 1, x: 0.55 + t * 0.16, y: 0.45 - t * 0.12, tip: true }
+        ], "2-finger pinch: Cmd + Zoom"),
+        "M 180 165 L 116 201", "M 220 135 L 284 99", "Magnify zoom steps"
+      );
+    } else if (kind === "swipe3") {
+      animatePath(
+        (t) => renderTouchContacts([
+          { id: 0, x: 0.25 + t * 0.5, y: 0.42, tip: true },
+          { id: 1, x: 0.25 + t * 0.5, y: 0.50, tip: true },
+          { id: 2, x: 0.25 + t * 0.5, y: 0.58, tip: true }
+        ], "3-finger swipe: Spaces"),
+        "M 100 150 L 300 150", "M 100 174 L 300 174", "Switch Space"
+      );
+    }
+  }
+
+  function renderState() {
+    const p = state.profile || {};
+    const targetKey = state.targetDisplayKey || p.displayKey || "";
+    const disp = (state.displays || []).find((d) => d.isTarget)
+      || (state.displays || []).find((d) => d.key === targetKey)
+      || (state.displays || []).find((d) => d.isEink || d.isPaperlike)
+      || (state.displays || [])[0];
+    const dispName = disp ? disp.name : (state.targetDisplayName || "External / E-Ink Display");
+
+    const chip = $("conn-chip");
+    if (!state.isLive) {
+      chip.dataset.state = "preview";
+      $("conn-label").textContent = "Interactive preview";
+    } else if (state.devices && state.devices.length > 0) {
+      chip.dataset.state = "connected";
+      $("conn-label").textContent = `${state.devices[0].productName} (${state.devices[0].vidPid})`;
+    } else if (state.panel && state.panel.hardwareConnected) {
+      chip.dataset.state = "connected";
+      $("conn-label").textContent = `${state.panel.driverLabel || "Panel"} ready`;
+    } else {
+      chip.dataset.state = "waiting";
+      $("conn-label").textContent = `${dispName} · Software mode`;
+    }
+
+    $("stage-title").textContent = `${dispName} stage`;
+    $("bezel-brand").textContent = dispName;
+
+    if (disp) {
+      const rot = state.isLive ? disp.rotationDegrees : previewRotation;
+      $("meta-res").textContent = `${disp.boundsWidth}\u00A0×\u00A0${disp.boundsHeight}`;
+      $("meta-rot").textContent = `${rot}°`;
+      $("touch-stage-inner").style.transform = `scale(${p.flipX ? -1 : 1}, ${p.flipY ? -1 : 1}) rotate(${rot}deg)`;
+    }
+
+    $("sw-enabled").setAttribute("aria-checked", String(Boolean(state.enabled)));
+    $("sw-naturalScroll").setAttribute("aria-checked", String(Boolean(p.naturalScroll)));
+    $("sw-pinchZoomEnabled").setAttribute("aria-checked", String(Boolean(state.pinchZoomEnabled)));
+    $("sw-threeFingerSwipesEnabled").setAttribute("aria-checked", String(Boolean(state.threeFingerSwipesEnabled)));
+    $("sw-debugOverlayEnabled").setAttribute("aria-checked", String(Boolean(state.debugOverlayEnabled)));
+    $("sw-dither").setAttribute("aria-checked", String(Boolean(state.disableDitherOnPaperlike)));
+    $("sw-loginItem").setAttribute("aria-checked", String(Boolean(state.loginItemEnabled)));
+
+    $("btn-flipX").setAttribute("aria-pressed", String(Boolean(p.flipX)));
+    $("btn-flipY").setAttribute("aria-pressed", String(Boolean(p.flipY)));
+    $("btn-swapXY").setAttribute("aria-pressed", String(Boolean(p.swapXY)));
+
+    document.querySelectorAll("#mode-groove .groove-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.mode === p.interactionMode));
+    });
+    $("mode-desc").textContent = p.interactionMode === "desktopDrag"
+      ? "One-finger drag moves cursor directly like a mouse."
+      : "One-finger drag scrolls pages smoothly; tap clicks in place.";
+
+    // Universal Panel Controller
+    const panel = state.panel || {};
+    const hwReady = !state.isLive || Boolean(panel.hardwareConnected);
+    const driverLabel = panel.driverLabel || (panel.connected ? "DASUNG CH340" : "Touch & Optimizer Only");
+    $("ch340-chin").textContent = hwReady
+      ? `${driverLabel} · ${panel.mcuVersion || "ready"}`
+      : "No serial/HID panel detected";
+    $("panel-conn-badge").textContent = state.isLive ? driverLabel : "Preview hardware";
+    if (hwReady) {
+      const cMin = panel.contrastMin ?? 1;
+      const cMax = panel.contrastMax ?? 9;
+      $("panel-contrast-readout").textContent = `Contrast ${panel.contrast ?? cMin}/${cMax}`;
+    } else {
+      $("panel-contrast-readout").textContent = "Hardware panel idle";
+    }
+    $("btn-contrast-down").disabled = !hwReady;
+    $("btn-contrast-up").disabled = !hwReady;
+    $("btn-hw-clear-inline").disabled = !hwReady;
+    $("btn-hw-clear-inline").textContent = "Hardware clear";
+
+    document.querySelectorAll("[data-frontlight]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.frontlight === (panel.frontLight || "off")));
+      b.disabled = state.isLive && (!hwReady || !panel.hasFrontLight);
+    });
+    $("sl-brightness").value = String(panel.brightness ?? 0);
+    $("sl-brightness").disabled = state.isLive && (!hwReady || !panel.hasFrontLight);
+    $("val-brightness").textContent = `${panel.brightness ?? 0}%`;
+    $("sl-temperature").value = String(panel.temperature ?? 70);
+    $("sl-temperature").disabled = state.isLive && (!hwReady || !panel.hasFrontLight);
+    $("val-temperature").textContent = `${panel.temperature ?? 70}%`;
+
+    const pGroove = $("panel-mode-groove");
+    if (Array.isArray(panel.modes) && panel.modes.length > 0) {
+      const frag = document.createDocumentFragment();
+      const thumb = document.createElement("span");
+      thumb.className = "groove-thumb";
+      thumb.id = "panel-mode-thumb";
+      thumb.setAttribute("aria-hidden", "true");
+      frag.appendChild(thumb);
+      panel.modes.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "groove-btn";
+        btn.dataset.panelMode = String(m.id);
+        btn.setAttribute("aria-pressed", String(m.id === panel.displayMode));
+        btn.disabled = !hwReady;
+        btn.textContent = String(m.name ?? "");
+        frag.appendChild(btn);
+      });
+      pGroove.replaceChildren(frag);
+    }
+
+    const sel = $("sel-display");
+    const selFrag = document.createDocumentFragment();
+    const autoOpt = document.createElement("option");
+    autoOpt.value = "";
+    autoOpt.textContent = "Auto (Prefer E-Ink / External)";
+    selFrag.appendChild(autoOpt);
+    (state.displays || []).forEach((d) => {
+      const opt = document.createElement("option");
+      opt.value = String(d.key ?? "");
+      const roleTag = d.isEink || d.isPaperlike ? "E-Ink" : (d.isBuiltin ? "Built-in" : "External");
+      opt.textContent = `${d.name} [${roleTag}] (${d.boundsWidth} × ${d.boundsHeight}, ${d.rotationDegrees}°)`;
+      selFrag.appendChild(opt);
+    });
+    sel.replaceChildren(selFrag);
+    sel.value = targetKey;
+
+    const imEl = $("tcc-im-badge");
+    const axEl = $("tcc-ax-badge");
+    if (!state.isLive) {
+      imEl.textContent = "Preview";
+      imEl.className = "badge-warn";
+      axEl.textContent = "Preview";
+      axEl.className = "badge-warn";
+    } else {
+      imEl.textContent = state.inputMonitoringGranted ? "Granted" : "Needs access";
+      imEl.className = state.inputMonitoringGranted ? "badge-ok" : "badge-warn";
+      axEl.textContent = state.accessibilityGranted ? "Granted" : "Needs access";
+      axEl.className = state.accessibilityGranted ? "badge-ok" : "badge-warn";
+    }
+
+    const opt = state.optimizer || { appliedCount: 0, totalCount: 12, hasBackup: false, steps: [] };
+    const pct = Math.max(0, Math.min(1, opt.totalCount ? opt.appliedCount / opt.totalCount : 0));
+    const circ = 207.35;
+    $("opt-gauge-circle").style.strokeDashoffset = String((circ * (1 - pct)).toFixed(2));
+    $("opt-score-text").textContent = `${opt.appliedCount}/${opt.totalCount}`;
+    $("btn-revert-preset").disabled = !opt.hasBackup;
+    $("opt-backup-note").textContent = opt.hasBackup
+      ? "Original macOS defaults backup is saved locally for one-click restore."
+      : "Steps 1 to 8 save a reversible macOS defaults backup automatically.";
+
+    const step1 = (opt.steps || []).find((s) => s.id === "gpu-dither");
+    $("dither-status-chip").textContent = step1 ? step1.currentDetail : "GPU dither";
+
+    const listEl = $("optimizer-checklist");
+    const visibleSteps = (opt.steps || []).filter((s) => optFilter === "all" || s.kind === optFilter);
+    const listFrag = document.createDocumentFragment();
+    visibleSteps.forEach((s, idx) => {
+      const stateLabel = s.state === "applied" ? "Applied" : s.state === "guided" ? "Guided" : s.state === "unavailable" ? "Missing" : "Pending";
+      const row = document.createElement("div");
+      row.className = "step-row";
+      row.style.setProperty("--i", String(Math.min(idx, 10)));
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "step-num";
+      numSpan.textContent = String(s.number).padStart(2, "0");
+
+      const info = document.createElement("div");
+      info.className = "step-info";
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "step-title";
+      titleSpan.textContent = String(s.title ?? "");
+      const whySpan = document.createElement("span");
+      whySpan.className = "step-why";
+      whySpan.textContent = String(s.whyItMatters ?? "");
+      const detailSpan = document.createElement("span");
+      detailSpan.className = "step-detail";
+      detailSpan.textContent = `${s.category ?? ""}: ${s.currentDetail ?? ""}`;
+      info.append(titleSpan, whySpan, detailSpan);
+
+      const stateSpan = document.createElement("span");
+      stateSpan.className = "step-state";
+      stateSpan.dataset.state = String(s.state ?? "");
+      stateSpan.textContent = stateLabel;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn";
+      if (s.kind === "automated") {
+        btn.dataset.stepApply = String(s.number);
+        btn.textContent = "Apply";
+      } else {
+        btn.dataset.stepGuide = String(s.number);
+        btn.textContent = "Settings";
+      }
+
+      row.append(numSpan, info, stateSpan, btn);
+      listFrag.appendChild(row);
+    });
+    listEl.replaceChildren(listFrag);
+
+    const cal = p.calibration || { scaleX: 1, scaleY: 1, offsetX: 0, offsetY: 0, isIdentity: true };
+    $("cal-sx").textContent = Number(cal.scaleX).toFixed(3);
+    $("cal-sy").textContent = Number(cal.scaleY).toFixed(3);
+    $("cal-ox").textContent = Number(cal.offsetX).toFixed(3);
+    $("cal-oy").textContent = Number(cal.offsetY).toFixed(3);
+    $("cal-disp").textContent = disp ? `${disp.name} (${disp.key})` : "None connected";
+    $("cal-identity-chip").textContent = cal.isIdentity ? "Identity 1.000" : "Custom calibrated";
+    $("btn-cal-reset").disabled = Boolean(cal.isIdentity);
+
+    const devFrag = document.createDocumentFragment();
+    function appendKV(label, val) {
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = val;
+      devFrag.append(dt, dd);
+    }
+    if (state.devices && state.devices.length > 0) {
+      state.devices.forEach((d) => {
+        appendKV("USB touch device", `${d.productName} (${d.vidPid}), seized: ${d.isSeized ? "Yes" : "No"}`);
+        appendKV("Windows handshake", String(d.handshakeSummary ?? ""));
+      });
+    } else {
+      appendKV("USB touch device", "No external HID touchscreen attached right now");
+    }
+    appendKV("Active clear/panel", `${driverLabel}${panel.connected ? ` (${panel.portPath}, MCU ${panel.mcuVersion})` : ""}`);
+    appendKV("Supported panels", (state.panelProfiles || []).join(", "));
+    (state.displays || []).forEach((d) => {
+      appendKV("Display", `${d.name}${d.isTarget ? " [Target]" : ""}, UI ${d.boundsWidth}×${d.boundsHeight}, pixel ${d.pixelWidth}×${d.pixelHeight}, ${d.rotationDegrees}°`);
+    });
+    $("signal-devices").replaceChildren(devFrag);
+    $("driver-log-box").textContent = (state.logs || []).join("\n");
+
+    requestAnimationFrame(syncAllGrooves);
+  }
+
+  // Event Wiring
+  $("nav-tabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-tab]");
+    if (btn) selectTab(btn.dataset.tab);
+  });
+
+  $("btn-still").addEventListener("click", () => {
+    const next = document.documentElement.dataset.still !== "true";
+    document.documentElement.dataset.still = String(next);
+    $("btn-still").setAttribute("aria-pressed", String(next));
+    showToast(next ? "E-Ink still mode on: animations frozen" : "Animations restored");
+  });
+
+  $("btn-refresh").addEventListener("click", () => {
+    const b = $("btn-refresh");
+    b.classList.remove("is-spinning");
+    void b.offsetWidth;
+    b.classList.add("is-spinning");
+    if (!postAction("requestState")) showToast("Preview refreshed");
+  });
+
+  $("sw-enabled").addEventListener("click", () => {
+    if (!postAction("toggleEnabled")) {
+      state.enabled = !state.enabled;
+      renderState();
+      showToast(state.enabled ? "Preview: touch driver enabled" : "Preview: touch driver paused");
+    }
+  });
+
+  $("mode-groove").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-mode]");
+    if (!btn) return;
+    if (!postAction("setMode", { mode: btn.dataset.mode })) {
+      state.profile.interactionMode = btn.dataset.mode;
+      renderState();
+    }
+  });
+
+  $("panel-mode-groove").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-panel-mode]");
+    if (!btn) return;
+    const modeId = Number(btn.dataset.panelMode);
+    if (!postAction("panelSetMode", { mode: modeId })) {
+      state.panel.displayMode = modeId;
+      renderState();
+      showToast(`Preview: mode switched to ${btn.textContent}`);
+    }
+  });
+
+  $("btn-contrast-up").addEventListener("click", () => {
+    if (!postAction("panelStepContrast", { delta: 1 })) {
+      const cMax = state.panel.contrastMax ?? 9;
+      const cMin = state.panel.contrastMin ?? 1;
+      state.panel.contrast = Math.min(cMax, (state.panel.contrast ?? cMin) + 1);
+      renderState();
+    }
+  });
+  $("btn-contrast-down").addEventListener("click", () => {
+    if (!postAction("panelStepContrast", { delta: -1 })) {
+      const cMin = state.panel.contrastMin ?? 1;
+      state.panel.contrast = Math.max(cMin, (state.panel.contrast ?? cMin) - 1);
+      renderState();
+    }
+  });
+  $("btn-hw-clear-inline").addEventListener("click", () => {
+    triggerRefreshSweep("Clear sent");
+    postAction("panelClear");
+  });
+
+  document.querySelectorAll("[data-frontlight]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fl = btn.dataset.frontlight;
+      if (!postAction("panelSetFrontLight", { frontLight: fl })) {
+        state.panel.frontLight = fl;
+        renderState();
+      }
+    });
+  });
+
+  const sendBrightness = throttle((val) => postAction("panelSetBrightness", { brightness: val }), 55);
+  $("sl-brightness").addEventListener("input", () => {
+    const val = Number($("sl-brightness").value);
+    state.panel.brightness = val;
+    $("val-brightness").textContent = `${val}%`;
+    sendBrightness(val);
+  });
+  $("sl-brightness").addEventListener("change", () => {
+    postAction("panelSetBrightness", { brightness: Number($("sl-brightness").value) });
+  });
+
+  const sendTemperature = throttle((val) => postAction("panelSetTemperature", { temperature: val }), 55);
+  $("sl-temperature").addEventListener("input", () => {
+    const val = Number($("sl-temperature").value);
+    state.panel.temperature = val;
+    $("val-temperature").textContent = `${val}%`;
+    sendTemperature(val);
+  });
+  $("sl-temperature").addEventListener("change", () => {
+    postAction("panelSetTemperature", { temperature: Number($("sl-temperature").value) });
+  });
+
+  $("sel-display").addEventListener("change", (e) => {
+    if (!postAction("setDisplay", { displayKey: e.target.value })) {
+      state.targetDisplayKey = e.target.value;
+      state.profile.displayKey = e.target.value;
+      renderState();
+    }
+  });
+
+  document.querySelectorAll("[data-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const action = btn.dataset.toggle;
+      if (!postAction(action)) {
+        if (action === "toggleFlipX") state.profile.flipX = !state.profile.flipX;
+        if (action === "toggleFlipY") state.profile.flipY = !state.profile.flipY;
+        if (action === "toggleSwapXY") state.profile.swapXY = !state.profile.swapXY;
+        if (action === "toggleNaturalScroll") state.profile.naturalScroll = !state.profile.naturalScroll;
+        if (action === "togglePinchZoom") state.pinchZoomEnabled = !state.pinchZoomEnabled;
+        if (action === "toggleThreeFingerSwipes") state.threeFingerSwipesEnabled = !state.threeFingerSwipesEnabled;
+        if (action === "toggleDebugOverlay") state.debugOverlayEnabled = !state.debugOverlayEnabled;
+        renderState();
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-settings]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!postAction("openSettings", { target: btn.dataset.settings })) {
+        showToast("Preview mode: open Tweink.app on Mac to jump to System Settings");
+      }
+    });
+  });
+
+  $("btn-pair").addEventListener("click", () => {
+    if (!postAction("startPairing")) showToast("Preview mode: full-screen tap pairing opens inside Tweink.app");
+  });
+  $("btn-calibrate").addEventListener("click", () => {
+    if (!postAction("startCalibration")) selectTab("calibration");
+  });
+  $("btn-cal-start").addEventListener("click", () => {
+    if (!postAction("startCalibration")) showToast("Preview mode: 4-corner wizard launches inside Tweink.app");
+  });
+  $("btn-cal-reset").addEventListener("click", () => {
+    if (!postAction("resetCalibration")) {
+      state.profile.calibration = { scaleX: 1, scaleY: 1, offsetX: 0, offsetY: 0, isIdentity: true };
+      renderState();
+    }
+  });
+
+  $("btn-apply-preset").addEventListener("click", () => {
+    if (!postAction("applyEinkPreset")) {
+      state.optimizer.steps.forEach((s) => { if (s.kind === "automated") s.state = "applied"; });
+      state.optimizer.appliedCount = state.optimizer.steps.filter((s) => s.state === "applied").length;
+      state.optimizer.hasBackup = true;
+      renderState();
+      triggerRefreshSweep("Preview: steps 1 to 8 marked applied");
+    }
+  });
+  $("btn-revert-preset").addEventListener("click", () => {
+    if (!postAction("revertEinkPreset")) {
+      state.optimizer.hasBackup = false;
+      state.optimizer.steps.forEach((s) => { if (s.kind === "automated") s.state = "notApplied"; });
+      state.optimizer.appliedCount = 0;
+      renderState();
+      showToast("Preview: restored backup state");
+    }
+  });
+  $("btn-white-wall").addEventListener("click", () => {
+    if (!postAction("applyWhiteWallpaper")) showToast("Preview mode: pure #FFFFFF wallpaper sets on target NSScreen");
+  });
+  $("sw-dither").addEventListener("click", () => {
+    if (!postAction("togglePaperlikeDither")) {
+      state.disableDitherOnPaperlike = !state.disableDitherOnPaperlike;
+      renderState();
+    }
+  });
+
+  $("opt-filter-groove").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    optFilter = btn.dataset.filter;
+    $("opt-filter-groove").querySelectorAll(".groove-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    renderState();
+  });
+
+  $("optimizer-checklist").addEventListener("click", (e) => {
+    const applyBtn = e.target.closest("[data-step-apply]");
+    if (applyBtn) {
+      const n = Number(applyBtn.dataset.stepApply);
+      if (!postAction("applyOptimizerStep", { step: n })) {
+        const st = state.optimizer.steps.find((s) => s.number === n);
+        if (st) st.state = "applied";
+        state.optimizer.appliedCount = state.optimizer.steps.filter((s) => s.state === "applied").length;
+        renderState();
+        showToast(`Preview: step ${n} simulated`);
+      }
+      return;
+    }
+    const guideBtn = e.target.closest("[data-step-guide]");
+    if (guideBtn) {
+      const n = Number(guideBtn.dataset.stepGuide);
+      const target = n === 11 || n === 12 ? "displays" : "accessibilityDisplay";
+      if (!postAction("openSettings", { target })) {
+        showToast(`Preview: step ${n} opens System Settings (${target})`);
+      }
+    }
+  });
+
+  $("sw-loginItem").addEventListener("click", () => {
+    if (!postAction("toggleLoginItem")) {
+      state.loginItemEnabled = !state.loginItemEnabled;
+      renderState();
+    }
+  });
+  $("btn-export-bundle").addEventListener("click", () => {
+    if (!postAction("exportSupportBundle")) {
+      showToast("Preview mode: CLI flag --export-support-bundle writes scrubbed JSON");
+    }
+  });
+  $("btn-open-log").addEventListener("click", () => {
+    if (!postAction("openLog")) showToast("Preview mode: log path is ~/Library/Logs/DasungTouch.log");
+  });
+
+  const comp = $("specimen-compare");
+  let specimenPct = 48;
+  function setSpecimenSplit(pct) {
+    specimenPct = Math.max(10, Math.min(90, pct));
+    const rect = comp.getBoundingClientRect();
+    comp.style.setProperty("--split-pct", `${specimenPct}%`);
+    comp.style.setProperty("--split-px", `${Math.round((specimenPct / 100) * rect.width)}px`);
+    comp.setAttribute("aria-valuenow", String(Math.round(specimenPct)));
+  }
+  let draggingSplit = false;
+  comp.addEventListener("pointerdown", (e) => {
+    draggingSplit = true;
+    comp.setPointerCapture(e.pointerId);
+    const rect = comp.getBoundingClientRect();
+    if (rect.width > 0) setSpecimenSplit(((e.clientX - rect.left) / rect.width) * 100);
+  });
+  comp.addEventListener("pointermove", (e) => {
+    if (!draggingSplit) return;
+    const rect = comp.getBoundingClientRect();
+    if (rect.width > 0) setSpecimenSplit(((e.clientX - rect.left) / rect.width) * 100);
+  });
+  comp.addEventListener("pointerup", () => { draggingSplit = false; });
+  comp.addEventListener("pointercancel", () => { draggingSplit = false; });
+  comp.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); setSpecimenSplit(specimenPct - 5); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); setSpecimenSplit(specimenPct + 5); }
+  });
+
+  const stageEl = $("touch-stage");
+  let stageDown = false;
+  function sendPointerToStage(e) {
+    const rect = stageEl.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    const contacts = [{ id: 0, x: nx, y: ny, tip: true }];
+    if (e.shiftKey) {
+      contacts.push({ id: 1, x: Math.min(0.95, nx + 0.11), y: Math.max(0.05, ny - 0.08), tip: true });
+    }
+    renderTouchContacts(contacts);
+  }
+  stageEl.addEventListener("pointerdown", (e) => {
+    stageDown = true;
+    stageEl.setPointerCapture(e.pointerId);
+    sendPointerToStage(e);
+  });
+  stageEl.addEventListener("pointermove", (e) => { if (stageDown) sendPointerToStage(e); });
+  stageEl.addEventListener("pointerup", () => { stageDown = false; renderTouchContacts([]); });
+  stageEl.addEventListener("pointercancel", () => { stageDown = false; renderTouchContacts([]); });
+
+  $("hw-btn-clear").addEventListener("click", () => {
+    triggerRefreshSweep("C button: ghosting cleared");
+    postAction("panelClear");
+  });
+  $("hw-btn-mode").addEventListener("click", () => {
+    if (!postAction("panelCycleMode")) {
+      const order = [5, 2, 3, 7];
+      const cur = order.indexOf(state.panel.displayMode);
+      state.panel.displayMode = order[(cur + 1) % order.length];
+      renderState();
+      showGestureBanner("Hardware mode cycled");
+    }
+  });
+  $("hw-btn-plus").addEventListener("click", () => {
+    if (!postAction("panelStepContrast", { delta: 1 })) {
+      state.panel.contrast = Math.min(9, (state.panel.contrast || 2) + 1);
+      renderState();
+    }
+    showGestureBanner("Hardware contrast +");
+  });
+  $("hw-btn-minus").addEventListener("click", () => {
+    if (!postAction("panelStepContrast", { delta: -1 })) {
+      state.panel.contrast = Math.max(1, (state.panel.contrast || 2) - 1);
+      renderState();
+    }
+    showGestureBanner("Hardware contrast -");
+  });
+  $("btn-rotate-preview").addEventListener("click", () => {
+    previewRotation = (previewRotation + 90) % 360;
+    renderState();
+    showGestureBanner(`Stage preview rotated to ${previewRotation}°`);
+  });
+
+  document.querySelectorAll("[data-gesture]").forEach((btn) => {
+    btn.addEventListener("click", () => playGestureDemo(btn.dataset.gesture));
+  });
+
+  window.addEventListener("resize", syncAllGrooves);
+
+  window.TweinkBridge = {
+    receiveState(nextState) {
+      if (!nextState) return;
+      state = { ...nextState, isLive: true };
+      renderState();
+    },
+    receiveTouchFrame(frame) {
+      if (!frame || !Array.isArray(frame.contacts)) return;
+      renderTouchContacts(frame.contacts);
+    },
+    receiveToast(msg) {
+      showToast(String(msg || ""));
+    }
+  };
+
+  renderState();
+  requestAnimationFrame(() => {
+    setSpecimenSplit(48);
+    syncAllGrooves();
+    spawnRipple(0.45, 0.52);
+    if (isNative) postAction("requestState");
+  });
+})();
+  </script>
+</body>
+</html>

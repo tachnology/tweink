@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+dist/
+*.bin
+.DS_Store
+**/.hallmark/
+
+.hallmark/
