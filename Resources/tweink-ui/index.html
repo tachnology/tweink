@@ -1769,7 +1769,12 @@ html[data-still="true"] *::after {
     ["touch", "optimizer", "calibration", "signal"].forEach((id) => {
       $(`panel-${id}`).hidden = id !== tab;
     });
-    requestAnimationFrame(syncAllGrooves);
+    requestAnimationFrame(() => {
+      syncAllGrooves();
+      if (!$("panel-optimizer").hidden && typeof setSpecimenSplit === "function") {
+        setSpecimenSplit(specimenPct);
+      }
+    });
   }
 
   function spawnRipple(nx, ny, secondary = false) {
@@ -2161,7 +2166,12 @@ html[data-still="true"] *::after {
     $("signal-devices").replaceChildren(devFrag);
     $("driver-log-box").textContent = (state.logs || []).join("\n");
 
-    requestAnimationFrame(syncAllGrooves);
+    requestAnimationFrame(() => {
+      syncAllGrooves();
+      if (!$("panel-optimizer").hidden && typeof setSpecimenSplit === "function") {
+        setSpecimenSplit(specimenPct);
+      }
+    });
   }
 
   // Event Wiring
