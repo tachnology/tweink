@@ -156,7 +156,7 @@ Optional installation into `/Applications/Tweink.app` with LaunchAgent autostart
 /Applications/Tweink.app/Contents/MacOS/DasungTouch --optimize-apply
 /Applications/Tweink.app/Contents/MacOS/DasungTouch --optimize-revert
 # Or, inside a source checkout:
-./dasung-optimize.sh status | apply | revert
+./dasung-optimize.sh status   # also supports: apply, revert
 ```
 
 ---
