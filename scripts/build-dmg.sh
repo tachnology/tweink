@@ -47,8 +47,12 @@ cat > "$STAGE_DIR/INSTALL.txt" <<'TXT'
 tweink (tweak eink) v1.2.0 — Open Core Universal E-Ink & Touch Driver for macOS
 
 1. Drag Tweink.app into the Applications shortcut.
-2. Open Tweink from Applications (first time: Right-click -> Open if Gatekeeper prompts).
-3. Grant Input Monitoring + Accessibility in System Settings -> Privacy & Security.
+2. Open Tweink from Applications.
+   First launch (ad-hoc signed): if macOS Gatekeeper blocks it, open
+   System Settings -> Privacy & Security -> Open Anyway, or run in Terminal:
+     xattr -dr com.apple.quarantine /Applications/Tweink.app
+3. Grant Input Monitoring + Accessibility in System Settings -> Privacy & Security,
+   then quit (Quit tweink) and reopen Tweink.
 4. Pair & calibrate your USB-C touchscreen, control DASUNG CH340 or Boox Mira HID panels,
    and apply the 12-step macOS E-Ink Optimizer (with one-click backup & restore).
 

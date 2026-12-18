@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wrapper script for the 12-step Dasung Mac E-Ink Optimizer.
+# Wrapper script for the 12-step tweink macOS E-Ink Optimizer.
 # Usage:
 #   ./dasung-optimize.sh [status|apply|revert|step <1..8>|dither-off|dither-on]
 set -euo pipefail
