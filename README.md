@@ -2,10 +2,13 @@
 
 **Native macOS USB-C multi-touch driver, hardware E-Ink panel controller, and 12-step macOS E-Ink optimizer.**
 
+[![Latest Release](https://img.shields.io/github/v/release/tachnology/tweink?style=flat-square&color=1f2937)](https://github.com/tachnology/tweink/releases/latest)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B%20(Apple%20Silicon%20%26%20Intel)-111111?style=flat-square)
-![Swift](https://img.shields.io/badge/Swift-5.10-b34532?style=flat-square)
+![Swift](https://img.shields.io/badge/Swift-5.10%2B-b34532?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-2d6a4f?style=flat-square)
 ![Open Core](https://img.shields.io/badge/Edition-Open%20Core-555555?style=flat-square)
+
+**Download:** [Tweink-1.2.0-universal.dmg](https://github.com/tachnology/tweink/releases/latest/download/Tweink-1.2.0-universal.dmg) (Universal Apple Silicon & Intel, macOS 13+) · [All Releases & SHA-256](https://github.com/tachnology/tweink/releases/latest)
 
 <p align="center">
   <img src="docs/screenshots/touch-stage.png" alt="tweink Coral Desktop Studio — Paperlike 103 interactive touch stage, hardware panel controls, and touch driver settings" width="100%">
@@ -78,7 +81,24 @@ Automatically targets external E-Ink displays across `0° / 90° / 180° / 270°
 
 ---
 
-## Quickstart & Build
+## Download & Install
+
+### Pre-Built Universal `.dmg` *(Recommended — No Xcode Required)*
+
+1. Download **`Tweink-1.2.0-universal.dmg`** from [GitHub Releases](https://github.com/tachnology/tweink/releases/latest) (Universal Apple Silicon `arm64` + Intel `x86_64`, macOS 13+).
+2. Open the DMG and drag **`Tweink.app`** into **`Applications`**.
+3. **First launch (ad-hoc signed, not Apple-notarized yet):** Open `Tweink.app` once; if macOS Gatekeeper blocks it, go to **System Settings → Privacy & Security → Open Anyway**, or clear quarantine in Terminal:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Tweink.app
+   ```
+4. Grant **Input Monitoring** and **Accessibility** in **System Settings → Privacy & Security**, then quit (**Quit tweink** from the menu bar) and reopen `Tweink.app`.
+
+### Permissions Required
+Grant both permissions to **tweink** in **System Settings → Privacy & Security**:
+- **Input Monitoring** — reads touch reports from USB HID digitizers.
+- **Accessibility** — injects native macOS clicks, drags, scrolls, and multi-touch gestures.
+
+### Build from Source
 
 Requires **macOS 13+** (Apple Silicon or Intel) and Xcode Command Line Tools (`swift`).
 
@@ -108,36 +128,35 @@ Optional installation into `/Applications/Tweink.app` with LaunchAgent autostart
 ./uninstall.sh
 ```
 
-### Permissions Required
-Grant both permissions to **tweink** in **System Settings → Privacy & Security**:
-- **Input Monitoring** — reads touch reports from USB HID digitizers.
-- **Accessibility** — injects native macOS clicks, drags, scrolls, and multi-touch gestures.
-
 ---
 
 ## CLI & Diagnostics
 
+*If built from source without `./install.sh`, replace `/Applications/Tweink.app` with `dist/Tweink.app`.*
+
 ```bash
 # Inspect connected displays, USB devices, HID descriptors & TCC status
-dist/Tweink.app/Contents/MacOS/DasungTouch --inspect
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --inspect
 
 # Stream live decoded touch contacts + raw hex HID packets (read-only)
-dist/Tweink.app/Contents/MacOS/DasungTouch --probe --raw
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --probe --raw
 
 # Capture raw USB interrupt-IN packets for new/driverless touch controllers
-dist/Tweink.app/Contents/MacOS/DasungTouch --capture=VID:PID:0 --seconds=45
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --capture=VID:PID:0 --seconds=45
 
 # Query or control a connected DASUNG CH340 panel
-dist/Tweink.app/Contents/MacOS/DasungTouch --panel-status
-dist/Tweink.app/Contents/MacOS/DasungTouch --panel-clear
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --panel-status
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --panel-clear
 
 # Export a PII-redacted support bundle (scrubs usernames, serials, IPs, emails, ports)
-dist/Tweink.app/Contents/MacOS/DasungTouch --export-support-bundle
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --export-support-bundle
 
 # Audit, apply (with backup), or revert the 12-step Mac E-Ink optimizer
-./dasung-optimize.sh status
-./dasung-optimize.sh apply
-./dasung-optimize.sh revert
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --optimize-status
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --optimize-apply
+/Applications/Tweink.app/Contents/MacOS/DasungTouch --optimize-revert
+# Or, inside a source checkout:
+./dasung-optimize.sh status   # also supports: apply, revert
 ```
 
 ---
